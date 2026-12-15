@@ -29,7 +29,7 @@ Hold a hotkey, speak, release — the transcribed text is typed wherever your cu
 ## Install
 
 ```bash
-git clone https://github.com/luport-ai/dictate.git
+git clone https://github.com/luport-ai/dictate-app.git
 cd dictate
 ./scripts/install.sh
 ```
@@ -50,7 +50,7 @@ If the installer added you to the `input` group you must log out and back in for
 Install Python 3.10+ from python.org (tick "Add python.exe to PATH"), then in PowerShell:
 
 ```powershell
-git clone https://github.com/luport-ai/dictate.git
+git clone https://github.com/luport-ai/dictate-app.git
 cd dictate
 powershell -ExecutionPolicy Bypass -File scripts/install.ps1
 ```
