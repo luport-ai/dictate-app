@@ -29,7 +29,7 @@ Hold a hotkey, speak, release — the transcribed text is typed wherever your cu
 ## Install
 
 ```bash
-git clone https://github.com/winidi/dictate.git
+git clone https://github.com/luport-ai/dictate.git
 cd dictate
 ./scripts/install.sh
 ```
@@ -50,7 +50,7 @@ If the installer added you to the `input` group you must log out and back in for
 Install Python 3.10+ from python.org (tick "Add python.exe to PATH"), then in PowerShell:
 
 ```powershell
-git clone https://github.com/winidi/dictate.git
+git clone https://github.com/luport-ai/dictate.git
 cd dictate
 powershell -ExecutionPolicy Bypass -File scripts/install.ps1
 ```
@@ -166,6 +166,10 @@ See [docs/WAYLAND_NOTES.md](docs/WAYLAND_NOTES.md) for the longer story of the f
 
 Obsolete keys from older versions are ignored and dropped on the next save.
 
+## Credits
+
+This project is a fork of [dictate by winidi](https://github.com/winidi/brepper-dictate) (MIT), forked before the upstream project moved to AGPL-3.0. The original author laid the groundwork: recording, evdev/Wayland input and the offline Parakeet integration. This fork adds the tray UI, privacy hardening, Windows installer and the test suite.
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 winidi; Copyright (c) 2026 Fabrizio La Verde / Luport.
