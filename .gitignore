@@ -9,3 +9,7 @@ venv/
 .claude/icon.ico
 assets/icon.ico
 dist/
+
+# Agent-Anweisungen nur lokal, nie in öffentliche Repos
+AGENTS.md
+CLAUDE.md
