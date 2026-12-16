@@ -181,4 +181,4 @@ This project is a fork of [dictate by winidi](https://github.com/winidi/brepper-
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Copyright (c) 2026 winidi; Copyright (c) 2026 Fabrizio La Verde / Luport.
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 winidi; Copyright (c) 2026 Luport.
