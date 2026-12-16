@@ -28,9 +28,18 @@ Hold a hotkey, speak, release — the transcribed text is typed wherever your cu
 
 ## Install
 
+**Download (recommended):** get the latest release from the [releases page](https://github.com/luport-ai/dictate-app/releases/latest):
+
+- Linux: [dictate-linux.tar.gz](https://github.com/luport-ai/dictate-app/releases/latest/download/dictate-linux.tar.gz) – extract it to a folder you keep (the app runs from there), then run `./scripts/install.sh` inside it.
+- Windows: [dictate-windows.zip](https://github.com/luport-ai/dictate-app/releases/latest/download/dictate-windows.zip) – extract it to a folder you keep, then double-click `install.cmd` (needs Python 3.10+, see [Windows](#windows)).
+
+Checksums are in `SHA256SUMS` on the release page. Both downloads contain the same code as the tagged commit, without the tests.
+
+**From source:**
+
 ```bash
 git clone https://github.com/luport-ai/dictate-app.git
-cd dictate
+cd dictate-app
 ./scripts/install.sh
 ```
 
@@ -47,11 +56,11 @@ If the installer added you to the `input` group you must log out and back in for
 
 ## Windows
 
-Install Python 3.10+ from python.org (tick "Add python.exe to PATH"), then in PowerShell:
+Install Python 3.10+ from python.org (tick "Add python.exe to PATH"). Then either extract [dictate-windows.zip](https://github.com/luport-ai/dictate-app/releases/latest/download/dictate-windows.zip) to a folder you keep and double-click `install.cmd`, or install from source in PowerShell:
 
 ```powershell
 git clone https://github.com/luport-ai/dictate-app.git
-cd dictate
+cd dictate-app
 powershell -ExecutionPolicy Bypass -File scripts/install.ps1
 ```
 

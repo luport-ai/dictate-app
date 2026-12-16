@@ -84,6 +84,7 @@ Grenzen dieser Prüfung:
 
 Die Installationsskripte in `scripts/` stellen Netzwerkverbindungen her. Das sind Verbindungen von `pip` bzw. `apt`, nicht von Dictate:
 
+- **Download des Release-Archivs** (`dictate-linux.tar.gz`, `dictate-windows.zip`) von GitHub: Dabei erfährt GitHub die **IP-Adresse**. Das Archiv enthält denselben Code wie der markierte Commit (ohne Tests) und lädt beim Entpacken nichts nach. Die Prüfsummen stehen in `SHA256SUMS` auf der Release-Seite.
 - **Python-Pakete** (`install.ps1`, `install.sh`): `pip install -r requirements.txt` lädt `PyQt6`, `sounddevice`, `pynput`, `numpy`, `sherpa-onnx` und `huggingface_hub` samt ihrer nativen Hilfspakete von PyPI (`pypi.org`, `files.pythonhosted.org`). Dabei erfährt der Betreiber die **IP-Adresse**. Es werden keine Diktatdaten übertragen.
 - **Systempakete (nur Linux):** `install.sh` ruft `sudo apt-get update` und `apt-get install` auf (`xdotool`, `ydotool`, `libnotify-bin`, `python3-pip`, `libxcb-cursor0`, `python3-evdev`, `libportaudio2`). Die IP-Adresse geht an die konfigurierten Paketquellen. Außerdem fügt das Skript den Nutzer mit `sudo usermod -a -G input` zur Gruppe `input` hinzu (Abschnitt 4).
 - **Versionen:** `requirements.txt` richtet sich nach den Versionen der Netzwerkprüfung in Abschnitt 3.3, mit zwei Stufen:

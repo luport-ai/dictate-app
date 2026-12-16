@@ -8,3 +8,4 @@ venv/
 .DS_Store
 .claude/icon.ico
 assets/icon.ico
+dist/

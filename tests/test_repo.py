@@ -39,7 +39,8 @@ def test_no_application_code_in_the_repo_root():
 @pytest.mark.parametrize("script", ["install.sh", "install.ps1"])
 def test_installers_point_at_existing_files(script):
     text = (ROOT / "scripts" / script).read_text(encoding="utf-8")
-    for ref in set(re.findall(r"(?:src|assets)/[\w.]+", text)):
+    generated = {"assets/icon.ico"}  # written by install.ps1 itself (gitignored)
+    for ref in set(re.findall(r"(?:src|assets)/[\w.]+", text)) - generated:
         assert (ROOT / ref).exists(), f"{script} references missing {ref}"
 
 
@@ -134,3 +135,21 @@ def test_gui_finds_its_icon():
 
 def test_generated_icon_is_not_tracked():
     assert "assets/icon.ico" in (ROOT / ".gitignore").read_text(encoding="utf-8")
+
+
+def test_windows_double_click_installer_runs_the_powershell_installer():
+    raw = (ROOT / "install.cmd").read_bytes()
+    assert b"\r\n" in raw and b"\n" not in raw.replace(b"\r\n", b""), "install.cmd needs CRLF"
+    text = raw.decode("ascii")
+    assert "scripts\\install.ps1" in text and "-ExecutionPolicy Bypass" in text
+    assert "where python" in text
+
+
+def test_release_archives_contain_the_installers_but_not_the_tests():
+    attrs = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+    assert "tests/ export-ignore" in attrs
+    build = (ROOT / "scripts" / "build_release.sh").read_text(encoding="utf-8")
+    assert "dictate-linux.tar.gz" in build and "dictate-windows.zip" in build and "SHA256SUMS" in build
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for name in ("dictate-linux.tar.gz", "dictate-windows.zip"):
+        assert f"releases/latest/download/{name}" in readme
